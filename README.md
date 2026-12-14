@@ -7,7 +7,7 @@ lettering, on black.
 
 ## Install
 
-For CachyOS, Arch and other mkinitcpio-based systems.
+For Arch and other mkinitcpio-based systems.
 
 ### 1. Get the requirements
 
@@ -24,21 +24,27 @@ cd arch-frame
 
 ### 3. Check the boot settings
 
-CachyOS normally has both of these already.
+A standard Arch install doesn't set up Plymouth, so check both of these.
 
 - `HOOKS` in `/etc/mkinitcpio.conf` needs `plymouth`, after `udev` or `systemd`
   and before any `encrypt` or `sd-encrypt` hook.
 - The kernel command line needs `quiet splash`. Check with `cat /proc/cmdline`.
 
-To add `quiet splash` with Limine (CachyOS), put this line in
-`/etc/default/limine`:
+To add `quiet splash`, edit your boot loader's settings:
 
-```sh
-KERNEL_CMDLINE[default]+=" quiet splash"
-```
+- **GRUB:** add it to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, then
+  run `sudo grub-mkconfig -o /boot/grub/grub.cfg`.
+- **systemd-boot:** add it to the `options` line of your entry in
+  `/boot/loader/entries/`.
+- **Limine:** add it to the `cmdline:` line in `limine.conf`. If you use
+  `limine-mkinitcpio-hook`, put this line in `/etc/default/limine` instead:
+
+  ```sh
+  KERNEL_CMDLINE[default]+=" quiet splash"
+  ```
 
 With another boot loader, add `quiet splash` to its kernel parameters and
-regenerate its config.
+regenerate its config if needed.
 
 ### 4. Run the installer
 
@@ -76,7 +82,7 @@ sudo plymouth-set-default-theme -R <name>
 sudo rm -rf /usr/share/plymouth/themes/arch-frame /usr/share/plymouth/themes/arch-frame-60
 ```
 
-On Limine, also run `sudo limine-mkinitcpio`.
+If you use `limine-mkinitcpio-hook`, also run `sudo limine-mkinitcpio`.
 
 ## Layout
 
