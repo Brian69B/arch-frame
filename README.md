@@ -22,7 +22,7 @@ git clone https://github.com/Brian69B/arch-frame.git
 cd arch-frame
 ```
 
-### 3. Check the boot settings
+### 3. Check the boot settings (Skip if you already have a boot splash screen)
 
 A standard Arch install doesn't set up Plymouth, so check both of these.
 
