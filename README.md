@@ -7,37 +7,76 @@ lettering, on black.
 
 ## Install
 
+For CachyOS, Arch and other mkinitcpio-based systems.
+
+### 1. Get the requirements
+
 ```sh
-sudo ./install.sh            # 120 fps, about 620 MB of memory during boot
-sudo ./install.sh 60         # 60 fps, about 355 MB
+sudo pacman -S --needed git plymouth
 ```
 
-The memory figures were measured in a virtual screen. Needs `plymouth`, the
-`plymouth` hook in your mkinitcpio `HOOKS`, and `quiet splash` on the kernel
-command line.
+### 2. Download
 
-### CachyOS with Limine
+```sh
+git clone https://github.com/YOUR_USERNAME/arch-frame.git
+cd arch-frame
+```
 
-CachyOS normally has Plymouth set up already, and the installer runs
-`limine-mkinitcpio` for you. If no splash appears, check `cat /proc/cmdline`
-for `splash`. If it is missing, add this to `/etc/default/limine` and run
-`sudo limine-mkinitcpio`:
+### 3. Check the boot settings
+
+CachyOS normally has both of these already.
+
+- `HOOKS` in `/etc/mkinitcpio.conf` needs `plymouth`, after `udev` or `systemd`
+  and before any `encrypt` or `sd-encrypt` hook.
+- The kernel command line needs `quiet splash`. Check with `cat /proc/cmdline`.
+
+To add `quiet splash` with Limine (CachyOS), put this line in
+`/etc/default/limine`:
 
 ```sh
 KERNEL_CMDLINE[default]+=" quiet splash"
 ```
 
-### Other Arch setups
+With another boot loader, add `quiet splash` to its kernel parameters and
+regenerate its config.
 
-Add `plymouth` to `HOOKS` in `/etc/mkinitcpio.conf`, after `udev` or `systemd`
-and before any `encrypt` hook. Add `quiet splash` to your boot loader's kernel
-parameters, then run the installer.
+### 4. Run the installer
 
-### Going back
+Pick one:
 
-Pick another theme from `plymouth-set-default-theme -l`, then
-`sudo plymouth-set-default-theme -R <name>` (on Limine, also run
-`sudo limine-mkinitcpio`).
+```sh
+sudo ./install.sh            # 120 fps, about 620 MB of memory during boot
+sudo ./install.sh 60         # 60 fps, about 355 MB
+```
+
+This copies the theme to `/usr/share/plymouth/themes`, selects it and rebuilds
+the initramfs (and runs `limine-mkinitcpio` if you have it). The memory figures
+were measured in a virtual screen.
+
+### 5. Reboot
+
+```sh
+reboot
+```
+
+## Update
+
+```sh
+git pull
+sudo ./install.sh            # or: sudo ./install.sh 60
+```
+
+## Uninstall
+
+List the themes, switch to another one, then delete this one:
+
+```sh
+plymouth-set-default-theme -l
+sudo plymouth-set-default-theme -R <name>
+sudo rm -rf /usr/share/plymouth/themes/arch-frame /usr/share/plymouth/themes/arch-frame-60
+```
+
+On Limine, also run `sudo limine-mkinitcpio`.
 
 ## Layout
 
