@@ -18,7 +18,7 @@ sudo pacman -S --needed git plymouth
 ### 2. Download
 
 ```sh
-git clone https://github.com/YOUR_USERNAME/arch-frame.git
+git clone https://github.com/Brian69B/arch-frame.git
 cd arch-frame
 ```
 
