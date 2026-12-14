@@ -2,7 +2,9 @@
 # Usage: sudo ./install.sh            sharp version, 120 fps
 #        sudo ./install.sh 60         sharp version, 60 fps, half the memory
 set -eu
-here=$(cd "$(dirname "$0")" && pwd)/theme
+root=$(cd "$(dirname "$0")" && pwd)
+here=$root/theme
+frames=$root/frames
 choice=${1:-120}
 
 case $choice in
@@ -15,7 +17,7 @@ esac
 command -v plymouth-set-default-theme >/dev/null ||
     { echo "Plymouth is not installed: sudo pacman -S plymouth" >&2; exit 1; }
 
-[ -f "$here/$src/frame-0.png" ] || { echo "Missing images in $here/$src" >&2; exit 1; }
+[ -f "$frames/frame-0.png" ] || { echo "Missing frames in $frames" >&2; exit 1; }
 
 dest=/usr/share/plymouth/themes/$name
 rm -rf "$dest"
@@ -24,14 +26,14 @@ mkdir -p "$dest"
 if [ "$choice" = 60 ]; then
     i=0
     while [ $i -lt 120 ]; do
-        cp "$here/$src/frame-$((i * 2)).png" "$dest/frame-$i.png"
+        cp "$frames/frame-$((i * 2)).png" "$dest/frame-$i.png"
         i=$((i + 1))
     done
     cp "$here/$src/text.png" "$dest/"
     sed -e 's/^FRAMES = 240;/FRAMES = 120;/' -e 's/^RATE   = 120;/RATE   = 60;/' \
         "$here/$src/theme.script" > "$dest/$name.script"
 else
-    cp "$here/$src/"*.png "$dest/"
+    cp "$frames/"frame-*.png "$here/$src/text.png" "$dest/"
     cp "$here/$src/theme.script" "$dest/$name.script"
 fi
 
