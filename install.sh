@@ -1,7 +1,6 @@
 #!/bin/sh
 # Usage: sudo ./install.sh            sharp version, 120 fps
 #        sudo ./install.sh 60         sharp version, 60 fps, half the memory
-#        sudo ./install.sh original   your original frames
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)/theme
 choice=${1:-120}
@@ -9,8 +8,7 @@ choice=${1:-120}
 case $choice in
     120)      name=arch-frame;          src=sharp ;;
     60)       name=arch-frame-60;       src=sharp ;;
-    original) name=arch-frame-original; src=original ;;
-    *) echo "usage: $0 [120|60|original]" >&2; exit 1 ;;
+    *) echo "usage: $0 [120|60]" >&2; exit 1 ;;
 esac
 
 [ "$(id -u)" = 0 ] || { echo "Please run with sudo." >&2; exit 1; }
